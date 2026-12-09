@@ -909,9 +909,6 @@ layout: default
 
 # Шаблон фиксации бизнес-требований (BRD)
 
-<p class="text-sm leading-snug -mt-3 text-gray-500">
-</p>
-
 <!-- Slide-in анимация для v-click: выезжают справа -->
 <style>
 .slidev-vclick-hidden {
@@ -923,16 +920,16 @@ layout: default
 }
 </style>
 
-<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="grid grid-cols-2 gap-2 mt-1">
 
 <!-- 1. Основные положения -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">1</span>
       <strong class="text-indigo-900 text-sm">Основные положения</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— краткое описание продукта/системы и решаемой проблемы</li>
       <li>— стратегический контекст и обоснование запуска проекта</li>
       <li>— ключевые термины и сокращения для однозначной трактовки остальных разделов</li>
@@ -942,12 +939,12 @@ layout: default
 
 <!-- 2. Цели проекта -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">2</span>
       <strong class="text-indigo-900 text-sm">Цели проекта</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— SMART-цели с измеримыми метриками (KPI)</li>
       <li>— критерии успеха и ожидаемые результаты</li>
       <li>— явная связь с интересами заинтересованных сторон</li>
@@ -957,12 +954,12 @@ layout: default
 
 <!-- 3. Объем проекта -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">3</span>
       <strong class="text-indigo-900 text-sm">Объем проекта</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— что входит в scope (in-scope)</li>
       <li>— что явно исключено (out-of-scope)</li>
       <li>— границы системы и ключевые допущения</li>
@@ -972,12 +969,12 @@ layout: default
 
 <!-- 4. Бизнес-требования -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">4</span>
       <strong class="text-indigo-900 text-sm">Бизнес-требования</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— высокоуровневые «что», без «как»</li>
       <li>— формулировки от лица бизнеса</li>
       <li>— прослеживаемость до целей и заинтересованных сторон</li>
@@ -987,12 +984,12 @@ layout: default
 
 <!-- 5. Ключевые заинтересованные стороны -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">5</span>
       <strong class="text-indigo-900 text-sm">Ключевые заинтересованные стороны</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— список лиц/групп с ролями и интересами</li>
       <li>— модель «власть/интерес» или RACI</li>
       <li>— контактные лица и каналы коммуникации</li>
@@ -1002,12 +999,12 @@ layout: default
 
 <!-- 6. Ограничения проекта -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">6</span>
       <strong class="text-indigo-900 text-sm">Ограничения проекта</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— бюджетные, временные, технологические</li>
       <li>— регуляторные требования (152-ФЗ, GDPR, PCI DSS)</li>
       <li>— обязательные стандарты и политики организации</li>
@@ -1017,12 +1014,12 @@ layout: default
 
 <!-- 7. Анализ затрат и выгод -->
 <div v-click>
-  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-2 h-full">
-    <div class="flex items-center gap-2 mb-1.5">
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg p-1.5 h-full">
+    <div class="flex items-center gap-2 mb-1">
       <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-xs flex-shrink-0">7</span>
       <strong class="text-indigo-900 text-sm">Анализ затрат и выгод</strong>
     </div>
-    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 ml-8">
+    <ul class="text-[10px] text-gray-700 leading-tight space-y-0.5 my-0 ml-8">
       <li>— TCO: CAPEX + OPEX на горизонте проекта</li>
       <li>— прогноз выгод в денежном выражении</li>
       <li>— ROI, срок окупаемости, NPV</li>

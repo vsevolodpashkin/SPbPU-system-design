@@ -8,7 +8,8 @@
     "start": "slidev",
     "build": "slidev build",
     "export": "slidev export",
-    "check:bounds": "node scripts/check-slide-bounds.mjs"
+    "check:bounds": "node scripts/check-slide-bounds.mjs",
+    "diagrams": "bash scripts/render-diagrams.sh"
   },
   "engines": {
     "node": ">=18.0.0"

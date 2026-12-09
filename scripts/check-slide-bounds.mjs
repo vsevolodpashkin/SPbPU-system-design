@@ -261,7 +261,7 @@ class CDP {
           this.pending.delete(id)
           rej(new Error(`Таймаут ${method}`))
         }
-      }, 30000)
+      }, 60000)
     })
   }
 
@@ -435,7 +435,7 @@ const MEASURE = `(function () {
     title: heading ? heading.textContent.replace(/\\s+/g, ' ').trim() : '',
     frame: frameOut.map(shape),
     content: contentOut.map(shape),
-    tree: tree(layout, 3),
+    tree: tree(layout, 2),
   };
 })`
 
@@ -472,6 +472,39 @@ async function ensureServer() {
 /* ---------------------------------------------------------------- main */
 
 /**
+ * Ждёт, пока все <img> на слайде действительно загрузятся.
+ *
+ * Событие `load` страницы наступает раньше, чем догружаются картинки:
+ * без этого ожидания боксы изображений схлопываются (высота 0), и замер
+ * даёт ложный «✓» — элемент с картинкой выглядит пустым и не выходит
+ * за границы, хотя на экране занимает место.
+ */
+async function waitForImages(cdp, sessionId) {
+  try {
+    await cdp.send(
+      'Runtime.evaluate',
+      {
+        expression: `(async () => {
+          const imgs = [...document.images].filter((img) => !img.complete);
+          await Promise.all(imgs.map((img) => new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+          })));
+          return imgs.length;
+        })()`,
+        awaitPromise: true,
+        returnByValue: true,
+      },
+      sessionId,
+    )
+  } catch {
+    // оценка не удалась — не критично, замер продолжится
+  }
+  // короткая пауза, чтобы браузер применил новые размеры после загрузки
+  await sleep(150)
+}
+
+/**
  * Разбирает список слайдов для проверки.
  * По умолчанию — все видимые слайды: слайды с `hide: true` не рендерятся
  * в презентации, поэтому измерять их нечего.
@@ -479,8 +512,10 @@ async function ensureServer() {
 function parseSlidesSpec(spec, index) {
   const wanted = new Set()
   if (!spec) {
-    index.forEach((slide, i) => {
-      if (!slide.hidden) wanted.add(i + 1)
+    // Номера в URL — по видимым слайдам (скрытые в нумерацию не входят),
+    // поэтому и обходить их нужно по visibleIndex, а не по абсолютной позиции.
+    visibleSlides(index).forEach((_, i) => {
+      wanted.add(i + 1)
     })
     return [...wanted].sort((a, b) => a - b)
   }
@@ -499,12 +534,9 @@ function parseSlidesSpec(spec, index) {
 
 async function main() {
   const index = buildSlideIndex()
-  const total = index.length
   const visibleIndex = visibleSlides(index)
-  const visible = visibleIndex.length
+  const total = visibleIndex.length
   const slideNumbers = parseSlidesSpec(opt('slides', ''), index)
-
-  if (SCREENSHOT_DIR) mkdirSync(SCREENSHOT_DIR, { recursive: true })
 
   const server = await ensureServer()
   const chrome = await launchChrome()
@@ -514,17 +546,28 @@ async function main() {
 
   const results = []
   try {
+    if (SCREENSHOT_DIR) mkdirSync(SCREENSHOT_DIR, { recursive: true })
     for (const no of slideNumbers) {
       await cdp.send('Page.enable', {}, sessionId)
       await cdp.send('Runtime.enable', {}, sessionId)
 
       const measure = async () => {
         for (let attempt = 0; attempt < 120; attempt++) {
-          const { result, exceptionDetails } = await cdp.send(
-            'Runtime.evaluate',
-            { expression: `(${MEASURE})(${no}, ${TOLERANCE})`, returnByValue: true },
-            sessionId,
-          )
+          let response
+          try {
+            response = await cdp.send(
+              'Runtime.evaluate',
+              { expression: `(${MEASURE})(${no}, ${TOLERANCE})`, returnByValue: true },
+              sessionId,
+            )
+          }
+          catch (err) {
+            // CDP-запрос не ответил (браузер подвис) — считаем это неудачной попыткой
+            lastError = err?.message || String(err)
+            await sleep(300)
+            continue
+          }
+          const { result, exceptionDetails } = response
           if (result && result.value && !result.value.error) return result.value
           lastError = exceptionDetails
             ? exceptionDetails.exception?.description || exceptionDetails.text
@@ -543,6 +586,8 @@ async function main() {
       for (let i = 0; i < 100 && !loaded; i++) await sleep(100)
       offLoad()
 
+      await waitForImages(cdp, sessionId)
+
       let measurement = await measure()
       if (measurement.error) {
         // навигация могла не успеть прогрузить SPA — перезагружаем страницу принудительно
@@ -553,6 +598,7 @@ async function main() {
         await cdp.send('Page.reload', {}, sessionId)
         for (let i = 0; i < 150 && !loaded; i++) await sleep(100)
         offReload()
+        await waitForImages(cdp, sessionId)
         measurement = await measure()
       }
 
@@ -631,17 +677,9 @@ async function main() {
   const warnings = report.filter((r) => r.frame.length === 0 && r.content.length > 0)
 
   if (AS_JSON) {
-    console.log(
-      JSON.stringify(
-        { total, visible, checked: report.length, failures: failures.length, warnings: warnings.length, report },
-        null,
-        2,
-      ),
-    )
+    console.log(JSON.stringify({ total, checked: report.length, failures: failures.length, warnings: warnings.length, report }, null, 2))
   } else {
-    console.log(
-      `Проверка границ слайдов: ${report.length} из ${visible} видимых (всего в колоде ${total}, скрытых — ${total - visible}), сервер ${BASE_URL}\n`,
-    )
+    console.log(`Проверка границ слайдов (${report.length} из ${total}, сервер ${BASE_URL})\n`)
     for (const item of report) {
       const where = item.file ? `${item.file}:${item.line}` : '?'
       const mark = item.error ? '✗' : item.frame.length ? '✗' : item.content.length ? '⚠' : '✓'

@@ -1,0 +1,56 @@
+@startuml
+' ---------------------------------------------------------------------------
+' Сценарий «Заказ еды из произвольного ресторана» — Sequence-диаграмма (UML 2).
+' Рендер: scripts/render-diagrams.sh public/FoodDelivery_Sequence.puml
+'   (или npm run diagrams) — скрипт дополнительно чинит preserveAspectRatio
+'   и перекрашивает линии жизни в цвет курса (дефолт PlantUML — розовый).
+' ---------------------------------------------------------------------------
+
+skinparam shadowing false
+hide footbox
+skinparam defaultFontName "Avenir Next, Nunito Sans, ui-sans-serif, sans-serif"
+skinparam defaultFontSize 13
+skinparam ParticipantMargin 78
+skinparam ParticipantPadding 10
+skinparam ArrowColor #475569
+skinparam ArrowFontColor #334155
+skinparam ParticipantBackgroundColor #eff6ff
+skinparam ParticipantBorderColor #60a5fa
+skinparam ParticipantFontColor #1e3a8a
+skinparam ActorBackgroundColor #eff6ff
+skinparam ActorBorderColor #60a5fa
+skinparam ActorFontColor #1e3a8a
+skinparam NoteBackgroundColor #fffbeb
+skinparam NoteBorderColor #fbbf24
+skinparam NoteFontColor #78350f
+
+actor "Клиент" as Client
+participant "API Gateway" as GW
+participant "Order System" as Order
+participant "Payment Gateway" as Pay
+participant "RabbitMQ" as MQ
+participant "Restaurant System" as Rest
+participant "Delivery System" as Del
+
+' --- 1. Создание заказа ---
+Client -> GW : POST /orders (Bearer token)
+GW -> Order : создать заказ (статус NEW)
+
+' --- 2. Подтверждение и оплата ---
+Client -> GW : POST /orders/{id}/confirm
+GW -> Order : подтвердить заказ
+Order -> Pay : списание средств
+Pay --> Order : успех
+
+' --- 3-5. Асинхронная обработка ---
+Order ->> MQ : publish OrderCreated
+MQ ->> Rest : OrderCreated (очередь ресторана)
+Rest -> Rest : внутренняя бизнес-логика
+Rest ->> MQ : publish DeliveryTask
+MQ ->> Del : DeliveryTask (очередь курьера)
+Del -> Del : внутренняя бизнес-логика
+Del ->> MQ : publish Status
+Rest ->> MQ : publish Status
+MQ ->> Order : статус заказа (очереди статусов)
+
+@enduml

@@ -1,7 +1,16 @@
 /* Hide the slide-jump dialog (#slidev-goto-dialog) that opens on the 'g'
-   keypress — it shows a side panel with a list of all slides, which is not
-   wanted in the deployed presentation. Defense-in-depth: even if the dialog
+   keypress — it shows a sidebar-like panel with a list of all slides, which is
+   not wanted in the deployed presentation. Defense-in-depth: even if the dialog
    is programmatically opened, it stays hidden. */
 #slidev-goto-dialog {
   display: none !important;
+}
+
+/* Перебивает `.slidev-layout p { margin: 1rem 0; line-height: 1.5rem }` темы:
+   её специфичность (0,1,1) выше utility-классов (0,1,0), из-за чего
+   leading-tight, mt-*, mb-* на абзацах не работают и контент вылезает
+   за нижнюю границу слайда. */
+body .slidev-layout p {
+  margin: 0.3rem 0;
+  line-height: 1.4;
 }
