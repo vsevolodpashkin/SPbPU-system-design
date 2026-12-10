@@ -274,7 +274,7 @@ layout: default
 
 # Точка зрения на архитектуру
 
-<p class="text-sm opacity-70 italic -mt-2">Понятийный аппарат стандарта ISO/IEC/IEEE 42010 «Системная и программная инженерия — Описание архитектуры»</p>
+<p class="text-sm opacity-70 italic -mt-2">Понятийный аппарат ISO/IEC/IEEE 42010 «Системная и программная инженерия — Описание архитектуры»</p>
 
 <div class="grid grid-cols-2 gap-3 mt-2">
 
@@ -284,10 +284,13 @@ layout: default
 <div class="bg-blue-50 border border-blue-200 rounded-lg p-2">
 <div class="flex items-center gap-2 mb-1">
 <span class="bg-blue-500 text-white rounded-full w-5 h-5 flex items-center justify-center font-bold text-[10px] shrink-0">VP</span>
-<strong class="text-[12.5px] text-blue-900 leading-tight">Viewpoint по ISO/IEC/IEEE 42010</strong>
+<strong class="text-[12.5px] text-blue-900 leading-tight">Определение стандарта</strong>
 </div>
 <div class="border-l-4 border-blue-400 pl-2 text-[10.5px] leading-tight text-slate-700 italic">
-  Точка зрения на архитектуру (architecture viewpoint) — абстракция или синтез набора интересов (concerns), дающий основу для понимания и принятия решений об архитектуре.
+  «Architecture viewpoint: work product establishing the conventions for the construction, interpretation and use of architecture views to frame specific system concerns» — <span class="not-italic text-slate-500">ISO/IEC/IEEE 42010:2011, 3.6</span>
+</div>
+<div class="mt-1.5 text-[10.5px] leading-tight text-slate-700">
+  <strong class="text-blue-900">Точка зрения на архитектуру</strong> — рабочий продукт, устанавливающий соглашения для представлений архитектуры и задающий отражаемые ими интересы (concerns).
 </div>
 </div>
 
@@ -296,13 +299,13 @@ layout: default
 <strong class="text-[12px] text-slate-800">Ключевые понятия стандарта</strong>
 </div>
 <ol class="text-[10px] leading-tight text-slate-700 space-y-1">
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">1</span><span><strong class="text-slate-900">Точка зрения (Viewpoint)</strong> — перспектива и набор интересов для описания архитектуры</span></li>
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">2</span><span><strong class="text-slate-900">Представление (View)</strong> — документ с позиции конкретной точки зрения</span></li>
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">3</span><span><strong class="text-slate-900">Интерес (Concern)</strong> — значимый для стейкхолдера вопрос об архитектуре</span></li>
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">4</span><span><strong class="text-slate-900">Вид модели (Model Kind)</strong> — классификация моделей по семантике</span></li>
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">5</span><span><strong class="text-slate-900">Заинтересованная сторона (Stakeholder)</strong> — лицо или организация с интересом к системе</span></li>
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">6</span><span><strong class="text-slate-900">Описание архитектуры (AD)</strong> — структурированная спецификация архитектуры</span></li>
-<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">7</span><span><strong class="text-slate-900">Язык описания архитектуры (ADL)</strong> — формальный язык представления информации об архитектуре</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">1</span><span><strong class="text-slate-900">Точка зрения (Viewpoint)</strong> — соглашения для представлений архитектуры</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">2</span><span><strong class="text-slate-900">Представление (View)</strong> — продукт, выражающий архитектуру</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">3</span><span><strong class="text-slate-900">Интерес (Concern)</strong> — интерес к системе, значимый для стейкхолдера</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">4</span><span><strong class="text-slate-900">Вид модели (Model Kind)</strong> — соглашения для типа моделирования</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">5</span><span><strong class="text-slate-900">Заинтересованная сторона (Stakeholder)</strong> — лицо или организация с интересом</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">6</span><span><strong class="text-slate-900">Описание архитектуры (AD)</strong> — продукт, выражающий архитектуру</span></li>
+<li class="flex gap-1.5"><span class="text-blue-500 font-bold shrink-0">7</span><span><strong class="text-slate-900">Язык описания (ADL)</strong> — язык представления информации об архитектуре</span></li>
 </ol>
 </div>
 
@@ -317,16 +320,16 @@ layout: default
 <strong class="text-[12.5px] text-emerald-900 leading-tight">Существующие наборы точек зрения</strong>
 </div>
 <ol class="text-[10px] leading-tight text-slate-700 space-y-1">
-<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">1</span><span><strong class="text-slate-900">Kruchten 4+1</strong> — 4 структурных вида (context, container, component, deployment) + сценарийный<br><a href="https://en.wikipedia.org/wiki/4%2B1_view_model" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">Kruchten P. G. Architectural Blueprints for the IEEE 1471 Standard, 1995; A General Model for Component-Based Software and System Architecture // IEEE Software, 2002, 19(3), 45–54</a></span></li>
-<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">2</span><span><strong class="text-slate-900">RM-ODP</strong> — computational, information, distribution, security, management<br><a href="https://www.itu.int/rec/T-REC-X.901" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">ITU-T Recommendation X.901–X.904 | ISO/IEC 10746. Open distributed processing — Reference model, 1995</a></span></li>
-<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">3</span><span><strong class="text-slate-900">Rozanski &amp; Woods</strong> — capability, design, deployment, implementation, integration<br><a href="https://leanpub.com/softwarearchitecture" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">Rozanski N., Woods N. Software Architecture: Creating a Foundation for Practice. Addison-Wesley, 2012. ISBN 978-0-321-12712-4</a></span></li>
-<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">4</span><span><strong class="text-slate-900 border-b-2 border-red-500">C4 — system context, container, component, code (+ dynamic, deployment, landscape)</strong><br><a href="https://c4model.com/diagrams" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">Brown S. The C4 Model for Software Architecture. O'Reilly, 2019; c4model.com — примеры диаграмм CC BY 4.0</a></span></li>
+<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">1</span><span><strong class="text-slate-900">Kruchten 4+1</strong> — logical, development, process, physical + сценарийный<br><a href="http://www.cs.ubc.ca/~gregor/teaching/papers/4+1view-architecture.pdf" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">Kruchten P. Architectural Blueprints — The “4+1” View Model of Software Architecture // IEEE Software, 1995, 12(6), 42–50</a></span></li>
+<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">2</span><span><strong class="text-slate-900">RM-ODP</strong> — enterprise, information, computational, engineering, technology<br><a href="https://www.itu.int/rec/T-REC-X.901" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">ITU-T X.901–X.904 | ISO/IEC 10746. Open distributed processing — Reference model, 1995</a></span></li>
+<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">3</span><span><strong class="text-slate-900">Rozanski &amp; Woods</strong> — capability, design, deployment, implementation, integration<br><a href="https://www.informit.com/store/software-architecture-creating-a-foundation-for-practice-9780321127427" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">Rozanski N., Woods N. Software Architecture: Creating a Foundation for Practice. Addison-Wesley, 2012 (ISBN 978-0-321-12712-4)</a></span></li>
+<li class="flex gap-1.5"><span class="text-emerald-500 font-bold shrink-0">4</span><span><strong class="text-slate-900 border-b-2 border-red-500">C4</strong> — system context, container, component, code (+ dynamic, deployment, landscape)<br><a href="https://c4model.com/diagrams" target="_blank" rel="noopener" class="text-emerald-700 underline hover:text-emerald-900">Brown S. The C4 Model for Software Architecture. O'Reilly, 2019; c4model.com (CC BY 4.0)</a></span></li>
 </ol>
 </div>
 
 <div class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
 <p class="text-[9.5px] leading-tight text-slate-600">
-  <strong class="text-slate-800">Стандарт:</strong> ISO/IEC/IEEE 42010:2011. Systems and software engineering — Architecture description
+  <strong class="text-slate-800">Стандарт:</strong> ISO/IEC/IEEE 42010:2011 (ГОСТ Р 57100-2016) — <a href="https://www.iso.org/standard/50508.html" target="_blank" rel="noopener" class="underline hover:text-slate-800">iso.org/standard/50508</a>; изд. 2, 2022 — <a href="https://www.iso.org/standard/74393.html" target="_blank" rel="noopener" class="underline hover:text-slate-800">iso.org/standard/74393</a>
 </p>
 </div>
 
@@ -338,6 +341,7 @@ layout: default
   <a href="/120">← Управление границами и интеграциями</a>
   <a href="/122">Модель C4 →</a>
 </div>
+
 ---
 hide: false
 layout: default
